@@ -1,0 +1,48 @@
+{
+  "name": "ffmpeg-gui",
+  "version": "1.0.0",
+  "description": "OpalPeg - A clean summer-styled frontend",
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:vite\" \"npm run dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron": "npm run build:electron && wait-on http://localhost:5173 && electron .",
+    "build": "npm run build:electron && vite build",
+    "build:electron": "tsc -p electron/tsconfig.json",
+    "build:portable": "npm run build:electron && npx vite build --emptyOutDir false && set CSC_IDENTITY_AUTO_DISCOVERY=false&& npm exec electron-builder -- --win portable --config.win.signAndEditExecutable=false --config.directories.output=portable-dist",
+    "build:release-zip": "npm run build:portable && powershell -NoProfile -Command \"New-Item -ItemType Directory -Force release | Out-Null; if (Test-Path 'release/OpalPeg-v1.0.0-win-unpacked.zip') { Remove-Item 'release/OpalPeg-v1.0.0-win-unpacked.zip' -Force }; Compress-Archive -Path 'portable-dist/win-unpacked' -DestinationPath 'release/OpalPeg-v1.0.0-win-unpacked.zip' -Force\"",
+    "preview": "vite preview"
+  },
+  "build": {
+    "productName": "OpalPeg",
+    "icon": "build/icons/opalpeg-icon.png",
+    "win": {
+      "icon": "build/icons/opalpeg-icon.ico"
+    },
+    "extraFiles": [
+      {
+        "from": "ffmpeg.exe",
+        "to": "ffmpeg.exe"
+      }
+    ]
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "electron": "^33.2.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "wait-on": "^8.0.1"
+  }
+}

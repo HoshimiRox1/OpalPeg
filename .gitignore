@@ -1,0 +1,58 @@
+# 依赖目录
+node_modules/
+
+# 构建输出
+dist/
+dist-electron/
+portable-dist/
+release/
+out/
+build/*
+!build/icons/
+!build/icons/opalpeg-icon.ico
+!build/icons/opalpeg-icon.png
+
+# Vite / TypeScript 缓存
+.vite/
+*.tsbuildinfo
+
+# Electron 打包与运行缓存
+*.asar
+*.blockmap
+*.snap
+*.bin
+
+# 日志文件
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 本地环境变量
+.env
+.env.*
+!.env.example
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+*.local
+
+# 本地图标预览与原始投递图
+src/assets/app-icon/opalpeg-ui-preview.png
+菲比啾比.png
+
+# 测试与覆盖率输出
+coverage/
+playwright-report/
+test-results/
